@@ -1,5 +1,5 @@
 xkb_keymap {
-xkb_keycodes "evdev_aliases(qwerty)" {
+xkb_keycodes "evdev+aliases(qwerty)" {
     minimum = 8;
     maximum = 255;
      <ESC> = 9;
@@ -360,7 +360,7 @@ xkb_types "complete" {
         level_name[Level2]= "Caps";
     };
     type "KEYPAD" {
-        modifiers= Shift+NumLock;
+        modifiers= NumLock;
         map[NumLock]= Level2;
         level_name[Level1]= "Base";
         level_name[Level2]= "Number";
@@ -380,6 +380,9 @@ xkb_types "complete" {
     type "PC_SHIFT_SUPER_LEVEL2" {
         modifiers= Shift+Super;
         map[Shift+Super]= Level2;
+        map[Shift]= Level1;
+        preserve[Shift]= Shift;
+        map[Super]= Level1;
         level_name[Level1]= "Base";
         level_name[Level2]= "Super";
     };
@@ -389,6 +392,15 @@ xkb_types "complete" {
         level_name[Level1]= "Base";
         level_name[Level2]= "Control";
     };
+    type "PC_CONTROL_SUPER_LEVEL2" {
+        modifiers= Control+Super;
+        map[Control+Super]= Level2;
+        map[Control]= Level1;
+        preserve[Control]= Control;
+        map[Super]= Level1;
+        level_name[Level1]= "Base";
+        level_name[Level2]= "Control + Super";
+    };
     type "CTRL+ALT" {
         modifiers= Shift+Control+Alt+LevelThree;
         map[Shift]= Level2;
@@ -396,7 +408,27 @@ xkb_types "complete" {
         map[LevelThree]= Level3;
         map[Shift+LevelThree]= Level4;
         preserve[Shift+LevelThree]= Shift;
+        map[Shift+Control]= Level2;
+        preserve[Shift+Control]= Shift+Control;
+        map[Control+LevelThree]= Level3;
+        preserve[Control+LevelThree]= Control;
+        map[Shift+Control+LevelThree]= Level4;
+        preserve[Shift+Control+LevelThree]= Shift+Control;
+        map[Shift+Alt]= Level2;
+        preserve[Shift+Alt]= Shift;
+        map[Alt+LevelThree]= Level3;
+        map[Shift+Alt+LevelThree]= Level4;
+        preserve[Shift+Alt+LevelThree]= Shift;
         map[Control+Alt]= Level5;
+        map[Shift+Control+Alt]= Level2;
+        preserve[Shift+Control+Alt]= Shift+Control;
+        map[Control+Alt+LevelThree]= Level3;
+        preserve[Control+Alt+LevelThree]= Control;
+        map[Shift+Control+Alt+LevelThree]= Level4;
+        preserve[Shift+Control+Alt+LevelThree]= Shift+Control;
+        map[Alt]= Level1;
+        map[Control]= Level1;
+        preserve[Control]= Control;
         level_name[Level1]= "Base";
         level_name[Level2]= "Shift";
         level_name[Level3]= "AltGr";
@@ -452,27 +484,33 @@ xkb_types "complete" {
     };
     type "FOUR_LEVEL_KEYPAD" {
         modifiers= Shift+NumLock+LevelThree;
-        map[Shift]= Level2;
+        map[Shift]= Level1;
+        preserve[Shift]= Shift;
         map[NumLock]= Level2;
         map[LevelThree]= Level3;
+        map[Shift+NumLock]= Level2;
+        preserve[Shift+NumLock]= Shift;
         map[Shift+LevelThree]= Level4;
         map[NumLock+LevelThree]= Level4;
         map[Shift+NumLock+LevelThree]= Level3;
         level_name[Level1]= "Base";
-        level_name[Level2]= "Shift/Numlock";
+        level_name[Level2]= "NumLock";
         level_name[Level3]= "AltGr";
-        level_name[Level4]= "Shift/Numlock AltGr";
+        level_name[Level4]= "Shift/NumLock AltGr";
     };
     type "FOUR_LEVEL_MIXED_KEYPAD" {
         modifiers= Shift+NumLock+LevelThree;
-        map[Shift]= Level2;
+        map[Shift]= Level1;
+        preserve[Shift]= Shift;
         map[NumLock]= Level2;
         map[LevelThree]= Level3;
+        map[Shift+NumLock]= Level2;
+        preserve[Shift+NumLock]= Shift;
         map[Shift+LevelThree]= Level4;
         map[NumLock+LevelThree]= Level3;
         map[Shift+NumLock+LevelThree]= Level4;
         level_name[Level1]= "Base";
-        level_name[Level2]= "Number";
+        level_name[Level2]= "NumLock";
         level_name[Level3]= "AltGr";
         level_name[Level4]= "Shift AltGr";
     };
@@ -491,9 +529,30 @@ xkb_types "complete" {
     };
     type "FOUR_LEVEL_X" {
         modifiers= Shift+Control+Alt+LevelThree;
+        map[Shift]= Level1;
+        preserve[Shift]= Shift;
         map[LevelThree]= Level2;
+        map[Alt]= Level1;
         map[Shift+LevelThree]= Level3;
+        map[Shift+Alt]= Level1;
+        preserve[Shift+Alt]= Shift;
+        map[Control+LevelThree]= Level2;
+        preserve[Control+LevelThree]= Control;
+        map[Alt+LevelThree]= Level2;
         map[Control+Alt]= Level4;
+        map[Shift+Control+LevelThree]= Level3;
+        preserve[Shift+Control+LevelThree]= Control;
+        map[Shift+Alt+LevelThree]= Level3;
+        map[Shift+Control+Alt]= Level4;
+        preserve[Shift+Control+Alt]= Shift;
+        map[Control+Alt+LevelThree]= Level2;
+        preserve[Control+Alt+LevelThree]= Control;
+        map[Shift+Control+Alt+LevelThree]= Level3;
+        preserve[Shift+Control+Alt+LevelThree]= Control;
+        map[Control]= Level1;
+        preserve[Control]= Control;
+        map[Shift+Control]= Level1;
+        preserve[Shift+Control]= Shift+Control;
         level_name[Level1]= "Base";
         level_name[Level2]= "AltGr";
         level_name[Level3]= "Shift AltGr";
@@ -700,15 +759,9 @@ xkb_types "complete" {
         level_name[Level1]= "Base";
         level_name[Level2]= "Shift+Alt";
     };
-    type "SHIFT+ALT" {
-        modifiers= Shift+Alt;
-        map[Shift+Alt]= Level2;
-        level_name[Level1]= "Base";
-        level_name[Level2]= "Shift+Alt";
-    };
 };
 
-xkb_compatibility "complete_japan" {
+xkb_compatibility "complete+japan" {
 
     virtual_modifiers NumLock,Alt,LevelThree,Super,LevelFive,Meta,Hyper,ScrollLock;
 
@@ -804,7 +857,7 @@ xkb_compatibility "complete_japan" {
         useModMapMods=level1;
         action= LockMods(modifiers=LevelFive);
     };
-    interpret Mode_switch+AnyOfOrNone(all) {
+    interpret ISO_Group_Shift+AnyOfOrNone(all) {
         action= SetGroup(group=+1);
     };
     interpret ISO_Level3_Shift+AnyOfOrNone(all) {
@@ -1087,6 +1140,9 @@ xkb_compatibility "complete_japan" {
     interpret Hyper_R+AnyOfOrNone(all) {
         action= SetMods(modifiers=Hyper,clearLocks);
     };
+    interpret Scroll_Lock+AnyOfOrNone(all) {
+        action= LockMods(modifiers=ScrollLock);
+    };
     interpret Shift_L+AnyOfOrNone(all) {
         action= SetMods(modifiers=Shift,clearLocks);
     };
@@ -1207,7 +1263,7 @@ xkb_compatibility "complete_japan" {
     };
 };
 
-xkb_symbols "pc_jp_inet(evdev)" {
+xkb_symbols "pc+jp+inet(evdev)" {
 
     name[group1]="Japanese";
 
@@ -1415,7 +1471,10 @@ xkb_symbols "pc_jp_inet(evdev)" {
     key  <KP0> {         [       KP_Insert,            KP_0 ] };
     key <KPDL> {         [       KP_Delete,      KP_Decimal ] };
     key <LVL3> {         [ ISO_Level3_Shift ] };
-    key <ZEHA> {         [ XF86TouchpadToggle ] };
+    key <ZEHA> {
+        type= "PC_CONTROL_SUPER_LEVEL2",
+        symbols[Group1]= [             F24, XF86TouchpadToggle ]
+    };
     key <LSGT> {
         type= "FOUR_LEVEL",
         symbols[Group1]= [            less,         greater,             bar,       brokenbar ]
@@ -1433,16 +1492,10 @@ xkb_symbols "pc_jp_inet(evdev)" {
     key <HIRA> {         [        Hiragana ] };
     key <HENK> {         [       Control_R ] };
     key <HKTG> {
-        type[group1]= "PC_ALT_LEVEL2",
-        type[group2]= "ONE_LEVEL",
-        type[group3]= "ONE_LEVEL",
-        type[group4]= "ONE_LEVEL",
-        symbols[Group1]= [         Super_L,        NoSymbol ],
-        symbols[Group2]= [        NoSymbol ],
-        symbols[Group3]= [        NoSymbol ],
-        symbols[Group4]= [        NoSymbol ]
+        type= "PC_ALT_LEVEL2",
+        symbols[Group1]= [ Hiragana_Katakana,          Romaji ]
     };
-    key <MUHE> {         [        Muhenkan ] };
+    key <MUHE> {         [         Super_L ] };
     key <KPEN> {         [        KP_Enter ] };
     key <RCTL> {         [       Control_R ] };
     key <KPDV> {
@@ -1538,12 +1591,17 @@ xkb_symbols "pc_jp_inet(evdev)" {
     key <FK16> {         [     XF86Launch7 ] };
     key <FK17> {         [     XF86Launch8 ] };
     key <FK18> {         [     XF86Launch9 ] };
+    key <FK19> {         [             F19 ] };
     key <FK20> {         [ XF86AudioMicMute ] };
     key <FK21> {         [ XF86TouchpadToggle ] };
     key <FK22> {         [  XF86TouchpadOn ] };
     key <FK23> {
         type= "PC_SHIFT_SUPER_LEVEL2",
         symbols[Group1]= [ XF86TouchpadOff,   XF86Assistant ]
+    };
+    key <FK24> {
+        type= "PC_CONTROL_SUPER_LEVEL2",
+        symbols[Group1]= [             F24, XF86TouchpadToggle ]
     };
     key <LVL5> {         [ ISO_Level5_Shift ] };
     key  <ALT> {         [        NoSymbol,           Alt_L ] };
@@ -1559,6 +1617,7 @@ xkb_symbols "pc_jp_inet(evdev)" {
     key <I214> {         [       XF86Close ] };
     key <I215> {         [   XF86AudioPlay ] };
     key <I216> {         [ XF86AudioForward ] };
+    key <I217> {         [ XF86AudioBassBoost ] };
     key <I218> {         [           Print ] };
     key <I220> {         [      XF86WebCam ] };
     key <I221> {         [ XF86AudioPreset ] };
@@ -1586,6 +1645,7 @@ xkb_symbols "pc_jp_inet(evdev)" {
     key <I245> {         [   XF86Bluetooth ] };
     key <I246> {         [        XF86WLAN ] };
     key <I247> {         [         XF86UWB ] };
+    key <I248> {         [        NoSymbol ] };
     key <I249> {         [  XF86Next_VMode ] };
     key <I250> {         [  XF86Prev_VMode ] };
     key <I251> {         [ XF86MonBrightnessCycle ] };
@@ -1596,17 +1656,22 @@ xkb_symbols "pc_jp_inet(evdev)" {
     modifier_map Control { <LCTL> };
     modifier_map Shift { <LFSH> };
     modifier_map Shift { <RTSH> };
+    modifier_map Mod1 { <LALT> };
     modifier_map Mod2 { <NMLK> };
     modifier_map Mod5 { <LVL3> };
     modifier_map Control { <HENK> };
-    modifier_map Mod4 { <HKTG> };
+    modifier_map Mod4 { <MUHE> };
     modifier_map Control { <RCTL> };
+    modifier_map Mod1 { <RALT> };
     modifier_map Mod4 { <LWIN> };
+    modifier_map Mod4 { <RWIN> };
     modifier_map Mod3 { <LVL5> };
+    modifier_map Mod1 { <ALT> };
+    modifier_map Mod1 { <META> };
     modifier_map Mod4 { <SUPR> };
 };
 
-xkb_geometry "pc(pc104)" {
+xkb_geometry "pc(jp106)" {
 
     width=       470;
     height=      180;
@@ -1617,74 +1682,71 @@ xkb_geometry "pc(pc104)" {
     baseColor=   "white";
     labelColor=  "black";
     xfont=       "-*-helvetica-medium-r-normal--*-120-*-*-*-*-iso8859-1";
-    description= "Generic 104-key PC";
+    description= "Japanese 106";
 
     shape "NORM" {
         corner= 1,
         { [  18,  18 ] },
-        { [   2,   1 ], [  16,  16 ] }
+        { [   2,   1 ], [  16,  17 ] }
     };
     shape "BKSP" {
         corner= 1,
-        { [  38,  18 ] },
-        { [   2,   1 ], [  36,  16 ] }
+        { [  19,  18 ] },
+        { [   2,   1 ], [  17,  17 ] }
     };
     shape "TABK" {
         corner= 1,
         { [  28,  18 ] },
-        { [   2,   1 ], [  26,  16 ] }
+        { [   2,   1 ], [  26,  17 ] }
     };
     shape "BKSL" {
         corner= 1,
         { [  28,  18 ] },
-        { [   2,   1 ], [  26,  16 ] }
+        { [   2,   1 ], [  25,  17 ] }
     };
     shape "RTRN" {
         corner= 1,
-        { [  42,  18 ] },
-        { [   2,   1 ], [  40,  16 ] }
+        { [   0,   0 ], [  28,   0 ], [  28,  37 ], [   5,  37 ],
+          [   5,  18 ], [   0,  18 ] },
+        { [   2,   1 ], [  26,   1 ], [  26,  36 ], [   7,  36 ],
+          [   7,  17 ], [   2,  17 ] }
     };
     shape "CAPS" {
         corner= 1,
         { [  33,  18 ] },
-        { [   2,   1 ], [  31,  16 ] }
+        { [   2,   1 ], [  31,  17 ] }
     };
     shape "LFSH" {
         corner= 1,
         { [  42,  18 ] },
-        { [   2,   1 ], [  40,  16 ] }
+        { [   2,   1 ], [  40,  17 ] }
     };
     shape "RTSH" {
         corner= 1,
-        { [  52,  18 ] },
-        { [   2,   1 ], [  50,  16 ] }
+        { [  33,  18 ] },
+        { [   2,   1 ], [  31,  17 ] }
     };
     shape "MODK" {
         corner= 1,
         { [  28,  18 ] },
-        { [   2,   1 ], [  26,  16 ] }
-    };
-    shape "SMOD" {
-        corner= 1,
-        { [  23,  18 ] },
-        { [   2,   1 ], [  21,  16 ] }
+        { [   2,   1 ], [  26,  17 ] }
     };
     shape "SPCE" {
         corner= 1,
-        { [ 107,  18 ] },
-        { [   2,   1 ], [ 105,  16 ] }
+        { [  46,  18 ] },
+        { [   2,   1 ], [  44,  17 ] }
     };
     shape "KP0" {
         corner= 1,
         { [  37,  18 ] },
-        { [   2,   1 ], [  35,  16 ] }
+        { [   2,   1 ], [  35,  17 ] }
     };
     shape "KPAD" {
         corner= 1,
         { [  18,  37 ] },
-        { [   2,   1 ], [  16,  35 ] }
+        { [   2,   1 ], [  16,  36 ] }
     };
-    shape "LEDS" { { [  75,  20 ] } };
+    shape "LEDS" { { [  76,  20 ] } };
     shape "LED" { { [   5,   1 ] } };
     section "Function" {
         key.color= "grey20";
@@ -1702,10 +1764,8 @@ xkb_geometry "pc(pc104)" {
                 { <FK02>, "NORM",   1, color="white" },
                 { <FK03>, "NORM",   1, color="white" },
                 { <FK04>, "NORM",   1, color="white" },
-                { <FK05>, "NORM",  11, color="white" },
-                { <FK06>, "NORM",   1, color="white" },
-                { <FK07>, "NORM",   1, color="white" },
-                { <FK08>, "NORM",   1, color="white" },
+                { <FK05>, "NORM",  11 }, { <FK06>, "NORM",   1 },
+                { <FK07>, "NORM",   1 }, { <FK08>, "NORM",   1 },
                 { <FK09>, "NORM",  11, color="white" },
                 { <FK10>, "NORM",   1, color="white" },
                 { <FK11>, "NORM",   1, color="white" },
@@ -1718,7 +1778,7 @@ xkb_geometry "pc(pc104)" {
     }; // End of "Function" section
 
     section "Alpha" {
-        key.color= "white";
+        key.color= "grey20";
         priority=  8;
         top=       61;
         left=      19;
@@ -1728,69 +1788,90 @@ xkb_geometry "pc(pc104)" {
             top=  1;
             left= 1;
             keys {
-                { <TLDE>, "NORM",   1 }, { <AE01>, "NORM",   1 },
-                { <AE02>, "NORM",   1 }, { <AE03>, "NORM",   1 },
-                { <AE04>, "NORM",   1 }, { <AE05>, "NORM",   1 },
-                { <AE06>, "NORM",   1 }, { <AE07>, "NORM",   1 },
-                { <AE08>, "NORM",   1 }, { <AE09>, "NORM",   1 },
-                { <AE10>, "NORM",   1 }, { <AE11>, "NORM",   1 },
-                { <AE12>, "NORM",   1 },
-                { <BKSP>, "BKSP",   1, color="grey20" }
+                { <HZTG>, "NORM",   1 },
+                { <AE01>, "NORM",   1, color="white" },
+                { <AE02>, "NORM",   1, color="white" },
+                { <AE03>, "NORM",   1, color="white" },
+                { <AE04>, "NORM",   1, color="white" },
+                { <AE05>, "NORM",   1, color="white" },
+                { <AE06>, "NORM",   1, color="white" },
+                { <AE07>, "NORM",   1, color="white" },
+                { <AE08>, "NORM",   1, color="white" },
+                { <AE09>, "NORM",   1, color="white" },
+                { <AE10>, "NORM",   1, color="white" },
+                { <AE11>, "NORM",   1, color="white" },
+                { <AE12>, "NORM",   1, color="white" },
+                { <AE13>, "NORM",   1, color="white" },
+                { <BKSP>, "BKSP",   1 }
             };
         };
         row {
             top=  20;
             left= 1;
             keys {
-                {  <TAB>, "TABK",   1, color="grey20" },
-                { <AD01>, "NORM",   1 }, { <AD02>, "NORM",   1 },
-                { <AD03>, "NORM",   1 }, { <AD04>, "NORM",   1 },
-                { <AD05>, "NORM",   1 }, { <AD06>, "NORM",   1 },
-                { <AD07>, "NORM",   1 }, { <AD08>, "NORM",   1 },
-                { <AD09>, "NORM",   1 }, { <AD10>, "NORM",   1 },
-                { <AD11>, "NORM",   1 }, { <AD12>, "NORM",   1 },
-                { <BKSL>, "BKSL",   1 }
+                {  <TAB>, "TABK",   1 },
+                { <AD01>, "NORM",   1, color="white" },
+                { <AD02>, "NORM",   1, color="white" },
+                { <AD03>, "NORM",   1, color="white" },
+                { <AD04>, "NORM",   1, color="white" },
+                { <AD05>, "NORM",   1, color="white" },
+                { <AD06>, "NORM",   1, color="white" },
+                { <AD07>, "NORM",   1, color="white" },
+                { <AD08>, "NORM",   1, color="white" },
+                { <AD09>, "NORM",   1, color="white" },
+                { <AD10>, "NORM",   1, color="white" },
+                { <AD11>, "NORM",   1, color="white" },
+                { <AD12>, "NORM",   1, color="white" },
+                { <RTRN>, "RTRN",   1 }
             };
         };
         row {
             top=  39;
             left= 1;
             keys {
-                { <CAPS>, "CAPS",   1, color="grey20" },
-                { <AC01>, "NORM",   1 }, { <AC02>, "NORM",   1 },
-                { <AC03>, "NORM",   1 }, { <AC04>, "NORM",   1 },
-                { <AC05>, "NORM",   1 }, { <AC06>, "NORM",   1 },
-                { <AC07>, "NORM",   1 }, { <AC08>, "NORM",   1 },
-                { <AC09>, "NORM",   1 }, { <AC10>, "NORM",   1 },
-                { <AC11>, "NORM",   1 },
-                { <RTRN>, "RTRN",   1, color="grey20" }
+                { <CAPS>, "CAPS",   1 },
+                { <AC01>, "NORM",   1, color="white" },
+                { <AC02>, "NORM",   1, color="white" },
+                { <AC03>, "NORM",   1, color="white" },
+                { <AC04>, "NORM",   1, color="white" },
+                { <AC05>, "NORM",   1, color="white" },
+                { <AC06>, "NORM",   1, color="white" },
+                { <AC07>, "NORM",   1, color="white" },
+                { <AC08>, "NORM",   1, color="white" },
+                { <AC09>, "NORM",   1, color="white" },
+                { <AC10>, "NORM",   1, color="white" },
+                { <AC11>, "NORM",   1, color="white" },
+                { <AC12>, "NORM",   1, color="white" }
             };
         };
         row {
             top=  58;
             left= 1;
             keys {
-                { <LFSH>, "LFSH",   1, color="grey20" },
-                { <AB01>, "NORM",   1 }, { <AB02>, "NORM",   1 },
-                { <AB03>, "NORM",   1 }, { <AB04>, "NORM",   1 },
-                { <AB05>, "NORM",   1 }, { <AB06>, "NORM",   1 },
-                { <AB07>, "NORM",   1 }, { <AB08>, "NORM",   1 },
-                { <AB09>, "NORM",   1 }, { <AB10>, "NORM",   1 },
-                { <RTSH>, "RTSH",   1, color="grey20" }
+                { <LFSH>, "LFSH",   1 },
+                { <AB01>, "NORM",   1, color="white" },
+                { <AB02>, "NORM",   1, color="white" },
+                { <AB03>, "NORM",   1, color="white" },
+                { <AB04>, "NORM",   1, color="white" },
+                { <AB05>, "NORM",   1, color="white" },
+                { <AB06>, "NORM",   1, color="white" },
+                { <AB07>, "NORM",   1, color="white" },
+                { <AB08>, "NORM",   1, color="white" },
+                { <AB09>, "NORM",   1, color="white" },
+                { <AB10>, "NORM",   1, color="white" },
+                { <AB11>, "NORM",   1, color="white" },
+                { <RTSH>, "RTSH",   1 }
             };
         };
         row {
             top=  77;
             left= 1;
             keys {
-                { <LCTL>, "MODK",   1, color="grey20" },
-                { <LWIN>, "SMOD",   1, color="grey20" },
-                { <LALT>, "SMOD",   1, color="grey20" },
-                { <SPCE>, "SPCE",   1 },
-                { <RALT>, "SMOD",   1, color="grey20" },
-                { <RWIN>, "SMOD",   1, color="grey20" },
-                { <MENU>, "SMOD",   1, color="grey20" },
-                { <RCTL>, "MODK",   1, color="grey20" }
+                { <LCTL>, "MODK",   1 }, { <LALT>, "MODK",  20 },
+                { <MUHE>, "MODK",   1 },
+                { <SPCE>, "SPCE",   1, color="white" },
+                { <HENK>, "MODK",   1 }, { <HKTG>, "MODK",   1 },
+                { <RALT>, "MODK",   1 }, { <RCTL>, "MODK",  18 }
             };
         };
     }; // End of "Alpha" section
