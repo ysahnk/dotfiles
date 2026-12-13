@@ -6,6 +6,13 @@ augroup vimrc
 augroup END
 " }}}
 
+"for netrw view {{{
+augroup netrw
+ autocmd!
+ autocmd FileType netrw setlocal number
+augroup END
+" }}}
+
 "for C file {{{
 let s:c_template = [
 	\ "#include <stdio.h>", "",
